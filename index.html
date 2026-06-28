@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian Dental — Calm, Modern Dentistry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F5F1;
+  --teal:#0E3B36;
+  --ink:#1A1A1A;
+  --gold:#D4A574;
+  --card:#EDE8DD;
+  --line:rgba(14,59,54,0.14);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;overflow-x:hidden;}
+@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}}
+
+/* ================= TOOTH RAIL — signature structural element ================= */
+.tooth-rail{
+  position:fixed;
+  left:0; top:0; bottom:0;
+  width:64px;
+  border-right:1px solid var(--line);
+  background:var(--bg);
+  z-index:90;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:24px 0;
+}
+.tooth-rail .rail-logo{
+  width:32px;height:32px;border-radius:50%;border:2px solid var(--teal);
+  display:flex;align-items:center;justify-content:center;margin-bottom:40px;flex-shrink:0;
+}
+.tooth-rail .rail-logo::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--gold);}
+.rail-ticks{flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;position:relative;width:100%;}
+.rail-tick{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--teal);opacity:0.35;writing-mode:vertical-rl;letter-spacing:0.05em;}
+.rail-tick.active{opacity:1;color:var(--gold);font-weight:600;}
+.rail-bottom{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--teal);opacity:0.4;writing-mode:vertical-rl;letter-spacing:0.08em;margin-top:40px;}
+
+body{padding-left:64px;}
+
+/* ================= NAV ================= */
+nav{position:fixed;top:0;left:64px;right:0;z-index:100;background:rgba(247,245,241,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 40px;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{color:var(--ink);text-decoration:none;font-size:0.86rem;font-weight:500;opacity:0.65;transition:opacity 0.25s;}
+.nav-links a:hover, .nav-links a:focus-visible{opacity:1;color:var(--teal);}
+.nav-cta{background:var(--teal);color:var(--bg);padding:10px 22px;border-radius:30px;font-weight:500;font-size:0.86rem;text-decoration:none;transition:transform 0.25s,background 0.25s;}
+.nav-cta:hover, .nav-cta:focus-visible{background:#0a2b27;transform:translateY(-1px);}
+
+/* ================= HERO — broken grid, off-axis ================= */
+header.hero{position:relative;min-height:100vh;padding-top:72px;display:flex;align-items:stretch;}
+.hero-grid{display:grid;grid-template-columns:1fr 38%;width:100%;}
+.hero-main{padding:90px 56px 70px 64px;display:flex;flex-direction:column;justify-content:center;position:relative;}
+.hero-side{background:var(--teal);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:56px 40px;}
+.hero-side::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 70% 20%, rgba(212,165,116,0.3), transparent 55%);
+}
+.case-number{
+  font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--gold);letter-spacing:0.1em;
+  position:relative;z-index:1;margin-bottom:18px;display:block;
+}
+.case-quote{
+  font-family:'Fraunces',serif;font-style:italic;font-size:1.4rem;line-height:1.4;color:var(--bg);
+  position:relative;z-index:1;margin-bottom:24px;
+}
+.case-author{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:rgba(247,245,241,0.6);position:relative;z-index:1;text-transform:uppercase;letter-spacing:0.05em;}
+.side-diagram{position:absolute;top:60px;right:-20px;width:220px;opacity:0.5;}
+.side-diagram svg{width:100%;stroke:var(--gold);}
+
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);display:inline-flex;align-items:center;gap:10px;margin-bottom:8px;opacity:0;animation:fadeUp 0.8s ease forwards;animation-delay:0.1s;}
+.eyebrow::before{content:'01 —';color:var(--gold);font-weight:600;}
+
+h1.display{
+  font-family:'Fraunces',serif;font-weight:300;
+  font-size:clamp(3.4rem,8vw,7.2rem);
+  line-height:0.96;letter-spacing:-0.02em;color:var(--teal);
+  margin:18px 0 36px;
+  opacity:0;animation:fadeUp 0.9s ease forwards;animation-delay:0.2s;
+}
+h1.display .line2{display:block;padding-left:14%;}
+h1.display em{font-style:italic;color:var(--gold);font-weight:400;}
+
+.hero p.lede{
+  font-size:1.12rem;line-height:1.75;color:var(--ink);opacity:0.68;
+  max-width:430px;margin-bottom:8px;margin-left:14%;
+  opacity:0;animation:fadeUp 0.9s ease forwards;animation-delay:0.35s;
+  border-left:2px solid var(--gold);padding-left:24px;
+}
+.hero-meta{
+  display:flex;gap:40px;margin:44px 0 0 14%;
+  opacity:0;animation:fadeUp 0.9s ease forwards;animation-delay:0.5s;
+}
+.hero-meta div{font-family:'JetBrains Mono',monospace;}
+.hero-meta .m-num{font-size:1.6rem;color:var(--teal);font-weight:500;}
+.hero-meta .m-label{font-size:0.7rem;opacity:0.5;text-transform:uppercase;letter-spacing:0.05em;margin-top:2px;}
+
+.hero-ctas{display:flex;gap:18px;align-items:center;margin:44px 0 0 14%;opacity:0;animation:fadeUp 0.9s ease forwards;animation-delay:0.6s;}
+.btn-primary{background:var(--teal);color:var(--bg);padding:16px 30px;border-radius:30px;font-weight:500;text-decoration:none;display:inline-block;transition:transform 0.25s,box-shadow 0.25s;box-shadow:0 10px 28px -10px rgba(14,59,54,0.4);}
+.btn-primary:hover, .btn-primary:focus-visible{transform:translateY(-2px);box-shadow:0 14px 32px -10px rgba(14,59,54,0.5);}
+.btn-ghost{color:var(--teal);text-decoration:none;font-weight:500;font-size:0.95rem;display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid rgba(14,59,54,0.3);padding-bottom:3px;}
+.btn-ghost:hover, .btn-ghost:focus-visible{border-color:var(--gold);color:var(--gold);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* ================= MARQUEE ================= */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;overflow:hidden;background:var(--card);}
+.strip-track{display:flex;gap:60px;white-space:nowrap;animation:scroll 26s linear infinite;width:max-content;padding-left:40px;}
+.strip-track span{font-family:'JetBrains Mono',monospace;font-size:0.76rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--teal);opacity:0.5;}
+.strip-track span.on{opacity:1;color:var(--gold);}
+@keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ================= SERVICES — diagram map, not cards ================= */
+.services{padding:140px 0 120px;}
+.svc-head{padding:0 64px;margin-bottom:80px;max-width:640px;}
+.section-eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);display:block;margin-bottom:16px;}
+h2.display{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.1;color:var(--teal);}
+h2.display em{font-style:italic;color:var(--gold);font-weight:400;}
+.svc-head p{margin-top:18px;color:var(--ink);opacity:0.62;font-size:1.05rem;line-height:1.7;}
+
+.svc-map{position:relative;padding:0 64px;}
+.svc-row{
+  display:grid;grid-template-columns:64px 1fr;
+  border-top:1px solid var(--line);
+  transition:background 0.3s;
+}
+.svc-row:last-child{border-bottom:1px solid var(--line);}
+.svc-row:hover{background:var(--card);}
+.svc-tag{
+  font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--gold);
+  padding:38px 0;align-self:flex-start;
+}
+.svc-body{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  padding:38px 0;
+}
+.svc-body h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.7rem;color:var(--teal);}
+.svc-body p{font-size:0.95rem;color:var(--ink);opacity:0.6;line-height:1.6;}
+.svc-row:nth-child(even) .svc-body{grid-template-columns:1fr 1fr;direction:rtl;}
+.svc-row:nth-child(even) .svc-body > *{direction:ltr;}
+
+/* ================= TEAM — vertical filmstrip ================= */
+.team{background:var(--teal);padding:130px 0;}
+.team-head{padding:0 64px;margin-bottom:64px;max-width:640px;}
+.team-head .section-eyebrow{color:var(--gold);}
+.team-head h2.display{color:var(--bg);}
+.team-head h2.display em{color:var(--gold);}
+.team-head p{color:var(--bg);opacity:0.6;margin-top:18px;font-size:1.05rem;line-height:1.7;}
+.team-strip{display:flex;overflow-x:auto;gap:0;padding:0 64px;scrollbar-width:none;}
+.team-strip::-webkit-scrollbar{display:none;}
+.team-card{flex:0 0 280px;border-right:1px solid rgba(247,245,241,0.15);padding:0 32px 0 0;margin-right:32px;}
+.team-photo{width:100%;aspect-ratio:3/4;background:linear-gradient(160deg, rgba(212,165,116,0.18), rgba(247,245,241,0.05));border:1px solid rgba(212,165,116,0.3);display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+.team-initials{font-family:'Fraunces',serif;font-size:2.4rem;color:var(--gold);font-weight:300;}
+.team-card h4{font-family:'Fraunces',serif;font-weight:500;font-size:1.25rem;color:var(--bg);}
+.team-card span{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.05em;display:block;margin-top:6px;}
+
+/* ================= STATS — diagonal strip ================= */
+.stats{padding:0;}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;}
+.stat-cell{padding:64px 40px;border-right:1px solid var(--line);position:relative;}
+.stat-cell:last-child{border-right:none;}
+.stat-cell:nth-child(2){background:var(--card);}
+.stat-num{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2.4rem,4.2vw,3.6rem);color:var(--teal);}
+.stat-label{font-family:'JetBrains Mono',monospace;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink);opacity:0.5;margin-top:10px;}
+
+/* ================= BOOK ================= */
+.book{padding:140px 64px;}
+.book-grid{display:grid;grid-template-columns:1fr 0.85fr;gap:80px;align-items:start;}
+.hours-list{margin-top:36px;}
+.hours-row{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:0.96rem;}
+.hours-row span:first-child{color:var(--teal);font-weight:500;}
+.hours-row span:last-child{font-family:'JetBrains Mono',monospace;font-size:0.85rem;opacity:0.6;}
+.book-card{background:var(--card);padding:44px;border-left:3px solid var(--gold);}
+.book-card h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.5rem;color:var(--teal);margin-bottom:8px;}
+.book-card p{color:var(--ink);opacity:0.62;font-size:0.95rem;margin-bottom:30px;}
+.form-row{margin-bottom:16px;}
+.form-row input{width:100%;padding:14px 16px;border:1px solid var(--line);background:var(--bg);font-family:'Inter',sans-serif;font-size:0.94rem;color:var(--ink);}
+.form-row input::placeholder{color:rgba(26,26,26,0.4);}
+.book-btn{width:100%;background:var(--teal);color:var(--bg);padding:15px;border:none;font-weight:500;font-size:0.96rem;cursor:pointer;margin-top:6px;transition:background 0.25s;font-family:'Inter',sans-serif;}
+.book-btn:hover{background:#0a2b27;}
+
+/* ================= FOOTER ================= */
+footer{background:var(--teal);padding:60px 64px 32px;}
+.footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;margin-bottom:40px;}
+.footer-brand p{color:var(--bg);opacity:0.6;font-size:0.9rem;max-width:280px;line-height:1.6;margin-top:14px;}
+.footer-mark{font-family:'Fraunces',serif;font-size:1.3rem;color:var(--bg);}
+.footer-mark b{color:var(--gold);}
+.footer-cols{display:flex;gap:60px;}
+.footer-col h4{font-family:'JetBrains Mono',monospace;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:16px;}
+.footer-col a{display:block;color:var(--bg);opacity:0.65;text-decoration:none;font-size:0.9rem;margin-bottom:10px;}
+.footer-col a:hover{opacity:1;}
+.footer-bottom{border-top:1px solid rgba(247,245,241,0.15);padding-top:24px;display:flex;justify-content:space-between;font-size:0.8rem;color:var(--bg);opacity:0.5;flex-wrap:wrap;gap:10px;}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+a:focus-visible, button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+
+@media (max-width:1000px){
+  .tooth-rail{display:none;}
+  body{padding-left:0;}
+  nav{left:0;}
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-side{padding:40px;min-height:280px;}
+  .hero-main{padding:60px 24px 50px;}
+  h1.display .line2{padding-left:0;}
+  .hero p.lede{margin-left:0;}
+  .hero-meta{margin-left:0;}
+  .hero-ctas{margin-left:0;}
+  .svc-head, .svc-map, .team-head, .team-strip, .book{padding-left:24px;padding-right:24px;}
+  .svc-body{grid-template-columns:1fr;gap:16px;}
+  .svc-row:nth-child(even) .svc-body{direction:ltr;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .stat-cell{border-bottom:1px solid var(--line);}
+  .book-grid{grid-template-columns:1fr;gap:48px;}
+}
+@media (max-width:560px){
+  .nav-links{display:none;}
+  .nav-inner{padding:0 24px;}
+  h1.display{font-size:2.6rem;}
+  .hero-meta{flex-wrap:wrap;gap:24px;}
+  .team-card{flex:0 0 220px;}
+}
+</style>
+</head>
+<body>
+
+<div class="tooth-rail">
+  <div class="rail-logo"></div>
+  <div class="rail-ticks">
+    <span class="rail-tick active">HOME</span>
+    <span class="rail-tick">CARE</span>
+    <span class="rail-tick">TEAM</span>
+    <span class="rail-tick">VISIT</span>
+  </div>
+  <span class="rail-bottom">EST. 2011</span>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <span style="font-family:'Fraunces',serif;font-weight:500;color:var(--teal);">Meridian</span>
+    <ul class="nav-links">
+      <li><a href="#services">Care</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#book">Visit</a></li>
+    </ul>
+    <a href="#book" class="nav-cta">Book Appointment</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-grid">
+    <div class="hero-main">
+      <span class="eyebrow">Family &amp; Cosmetic Dentistry</span>
+      <h1 class="display">Dentistry,<span class="line2">re-<em>examined</em>.</span></h1>
+      <p class="lede">Every visit at Meridian starts with a real conversation, not a rush to the chair. We explain each step before we take it.</p>
+      <div class="hero-meta">
+        <div><div class="m-num">15+</div><div class="m-label">Years Practicing</div></div>
+        <div><div class="m-num">8,400</div><div class="m-label">Patients Treated</div></div>
+        <div><div class="m-num">4.9</div><div class="m-label">Average Rating</div></div>
+      </div>
+      <div class="hero-ctas">
+        <a href="#book" class="btn-primary">Book Appointment</a>
+        <a href="#services" class="btn-ghost">Explore Care →</a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="side-diagram">
+        <svg viewBox="0 0 100 140" fill="none" stroke-width="1">
+          <path d="M50 10c-18 0-30 14-30 34 0 24 10 50 14 70 2 10 7 14 12 14s9-5 11-14M50 10c18 0 30 14 30 34 0 24-10 50-14 70-2 10-7 14-12 14" />
+          <circle cx="50" cy="46" r="3" fill="#D4A574" stroke="none"/>
+        </svg>
+      </div>
+      <span class="case-number">PATIENT NOTE — CASE 0042</span>
+      <p class="case-quote">"They mapped out the whole plan before touching anything. I knew the cost and the timeline on day one."</p>
+      <span class="case-author">— Verified Patient, Invisalign Track</span>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="strip-track">
+    <span class="on">GENTLE CARE</span><span>TRANSPARENT PRICING</span><span class="on">SAME-DAY EMERGENCY</span><span>15 YEARS IN PRACTICE</span>
+    <span class="on">GENTLE CARE</span><span>TRANSPARENT PRICING</span><span class="on">SAME-DAY EMERGENCY</span><span>15 YEARS IN PRACTICE</span>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="svc-head reveal">
+    <span class="section-eyebrow">What We Treat</span>
+    <h2 class="display">A map of <em>your care</em>.</h2>
+    <p>Six core services, read top to bottom like a treatment chart — not a shelf of products.</p>
+  </div>
+  <div class="svc-map reveal">
+    <div class="svc-row">
+      <span class="svc-tag">01</span>
+      <div class="svc-body">
+        <h3>Preventive Care</h3>
+        <p>Cleanings, exams, and early detection to keep small issues from becoming big ones.</p>
+      </div>
+    </div>
+    <div class="svc-row">
+      <span class="svc-tag">02</span>
+      <div class="svc-body">
+        <h3>Cosmetic Dentistry</h3>
+        <p>Whitening, veneers, and bonding designed to look natural, not "done."</p>
+      </div>
+    </div>
+    <div class="svc-row">
+      <span class="svc-tag">03</span>
+      <div class="svc-body">
+        <h3>Emergency Visits</h3>
+        <p>Sudden pain or a broken tooth? We hold same-day slots every weekday.</p>
+      </div>
+    </div>
+    <div class="svc-row">
+      <span class="svc-tag">04</span>
+      <div class="svc-body">
+        <h3>Orthodontics</h3>
+        <p>Clear aligners and traditional braces for every age, fitted to your bite.</p>
+      </div>
+    </div>
+    <div class="svc-row">
+      <span class="svc-tag">05</span>
+      <div class="svc-body">
+        <h3>Implants &amp; Crowns</h3>
+        <p>Long-lasting restorations placed with precision digital planning.</p>
+      </div>
+    </div>
+    <div class="svc-row">
+      <span class="svc-tag">06</span>
+      <div class="svc-body">
+        <h3>Pediatric Dentistry</h3>
+        <p>A calm first experience that helps kids build trust, not fear.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="team-head reveal">
+    <span class="section-eyebrow">Meet the Team</span>
+    <h2 class="display">Faces you'll <em>actually remember</em>.</h2>
+    <p>A small team on purpose — you'll see the same dentist at every visit.</p>
+  </div>
+  <div class="team-strip reveal">
+    <div class="team-card">
+      <div class="team-photo"><span class="team-initials">EM</span></div>
+      <h4>Dr. Elena Marsh</h4>
+      <span>Lead Dentist, DDS</span>
+    </div>
+    <div class="team-card">
+      <div class="team-photo"><span class="team-initials">RK</span></div>
+      <h4>Dr. Raj Kapoor</h4>
+      <span>Orthodontics</span>
+    </div>
+    <div class="team-card">
+      <div class="team-photo"><span class="team-initials">SL</span></div>
+      <h4>Dr. Sofia Lin</h4>
+      <span>Pediatric Care</span>
+    </div>
+    <div class="team-card">
+      <div class="team-photo"><span class="team-initials">TB</span></div>
+      <h4>Dr. Tom Brennan</h4>
+      <span>Implants &amp; Crowns</span>
+    </div>
+  </div>
+</section>
+
+<div class="stats reveal">
+  <div class="stats-grid">
+    <div class="stat-cell"><div class="stat-num">15+</div><div class="stat-label">Years in Practice</div></div>
+    <div class="stat-cell"><div class="stat-num">8,400</div><div class="stat-label">Patients Treated</div></div>
+    <div class="stat-cell"><div class="stat-num">4.9</div><div class="stat-label">Average Rating</div></div>
+    <div class="stat-cell"><div class="stat-num">24h</div><div class="stat-label">Emergency Response</div></div>
+  </div>
+</div>
+
+<section class="book" id="book">
+  <div class="book-grid reveal">
+    <div>
+      <span class="section-eyebrow">Visit Us</span>
+      <h2 class="display">Open six days<br><em>a week</em>.</h2>
+      <div class="hours-list">
+        <div class="hours-row"><span>Monday – Friday</span><span>08:00 – 19:00</span></div>
+        <div class="hours-row"><span>Saturday</span><span>09:00 – 15:00</span></div>
+        <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+        <div class="hours-row"><span>Emergency Line</span><span>Available 24/7</span></div>
+      </div>
+    </div>
+    <div class="book-card">
+      <h3>Request an Appointment</h3>
+      <p>We'll confirm your slot within one business day.</p>
+      <form onsubmit="event.preventDefault();">
+        <div class="form-row"><input type="text" placeholder="Full name" required></div>
+        <div class="form-row"><input type="email" placeholder="Email address" required></div>
+        <div class="form-row"><input type="tel" placeholder="Phone number"></div>
+        <button class="book-btn" type="submit">Request Appointment</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-mark">Meridian <b>Dental</b></span>
+      <p>Calm, modern dentistry for the whole family, in the heart of the city.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#services">Care</a>
+        <a href="#team">Team</a>
+        <a href="#book">Visit</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:hello@meridiandental.com">hello@meridiandental.com</a>
+        <a href="tel:+15550142">+1 (555) 014-2000</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Meridian Dental. All rights reserved.</span>
+    <span>Design portfolio sample — not a real clinic</span>
+  </div>
+</footer>
+
+<script>
+const els = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});},{threshold:0.12});
+els.forEach(el=>obs.observe(el));
+
+// active rail tick on scroll
+const sections = [
+  {id:null, tick:0},
+  {id:'services', tick:1},
+  {id:'team', tick:2},
+  {id:'book', tick:3}
+];
+const ticks = document.querySelectorAll('.rail-tick');
+const sectionEls = ['services','team','book'].map(id=>document.getElementById(id));
+window.addEventListener('scroll', ()=>{
+  let active = 0;
+  sectionEls.forEach((el,i)=>{
+    if(el && el.getBoundingClientRect().top < window.innerHeight*0.5){ active = i+1; }
+  });
+  ticks.forEach((t,i)=>t.classList.toggle('active', i===active));
+});
+</script>
+
+</body>
+</html>
